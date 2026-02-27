@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/* ========== Imperial Terminal theme ========== */
+:root {
+  --terminal-bg: #0a0a0a;
+  --terminal-text: #39ff14;
+  --terminal-text-dim: #22c55e;
+  --terminal-border: #39ff14;
+  --terminal-border-dim: #166534;
+}
+
+@theme inline {
+  --color-terminal-bg: var(--terminal-bg);
+  --color-terminal-text: var(--terminal-text);
+  --color-terminal-text-dim: var(--terminal-text-dim);
+  --color-terminal-border: var(--terminal-border);
+  --color-terminal-border-dim: var(--terminal-border-dim);
+  --font-mono: var(--font-terminal), ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Monaco, "Courier New", monospace;
+}
+
+/* Base: fondo negro, texto verde fósforo, fuente mono */
+body {
+  background: var(--terminal-bg);
+  color: var(--terminal-text);
+  font-family: var(--font-mono);
+  min-height: 100vh;
+}
+
+/* Bordes pixelados: efecto escalonado (sin border-radius) */
+.border-terminal {
+  border: 2px solid var(--terminal-border);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Panel tipo terminal con borde en “bloques” */
+.panel-terminal {
+  border: 3px solid var(--terminal-border);
+  background: rgba(10, 10, 10, 0.95);
+  box-shadow:
+    0 0 0 1px var(--terminal-border-dim),
+    inset 0 0 0 1px rgba(57, 255, 20, 0.1);
+}
+
+/* Enlaces en estilo terminal */
+a {
+  color: var(--terminal-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+a:hover {
+  color: var(--terminal-text-dim);
+  text-decoration: none;
+}
+
+/* Cursor parpadeante opcional para inputs/consola */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.cursor-blink::after {
+  content: "▌";
+  animation: blink 1s step-end infinite;
+}
+
+/* ========== Salto al hiperespacio (View Transitions API) ========== */
+@supports (view-transition-name: none) {
+  ::view-transition-old(root) {
+    animation: hyperspace-out 0.5s ease-in forwards;
+  }
+  ::view-transition-new(root) {
+    animation: hyperspace-in 0.5s ease-out forwards;
+  }
+}
+
+@keyframes hyperspace-out {
+  to {
+    transform: scaleX(0);
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+
+@keyframes hyperspace-in {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* ========== Overlay salto al hiperespacio (referencia: salto al hiperespacio.gif) ========== */
+/* Efecto: franjas luminosas que salen del centro (punto de fuga) en todas direcciones,
+   se alargan hacia los bordes y se desvanecen. Verde fósforo + blanco en el centro. */
+
+.hyperspace-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: var(--terminal-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hyperspace-overlay[data-phase="jump"] {
+  animation: hyperspace-overlay-jump 0.25s ease-out forwards;
+}
+
+.hyperspace-overlay[data-phase="exit"] {
+  animation: hyperspace-overlay-exit 0.8s ease-in forwards;
+}
+
+@keyframes hyperspace-overlay-jump {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hyperspace-overlay-exit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.hyperspace-radial-streaks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hyperspace-radial-streak {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120vmax;
+  height: 3px;
+  margin-left: 0;
+  margin-top: -1.5px;
+  transform-origin: 0% 50%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    var(--terminal-text) 15%,
+    var(--terminal-text) 70%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px var(--terminal-text), 0 0 20px rgba(57, 255, 20, 0.5);
+  animation: hyperspace-radial-grow 1.1s ease-out forwards;
+  opacity: 0;
+}
+
+.hyperspace-overlay[data-phase="jump"] .hyperspace-radial-streak {
+  animation: hyperspace-radial-grow 1.1s ease-out infinite;
+}
+
+.hyperspace-overlay[data-phase="exit"] .hyperspace-radial-streak {
+  animation: hyperspace-radial-grow 1.1s ease-out forwards,
+    hyperspace-streak-fade 0.8s ease-in forwards;
+}
+
+@keyframes hyperspace-radial-grow {
+  0% {
+    transform: rotate(var(--angle)) scaleX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: rotate(var(--angle)) scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes hyperspace-streak-fade {
+  to {
+    opacity: 0;
+  }
+}

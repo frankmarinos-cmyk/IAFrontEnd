@@ -1,0 +1,72 @@
+[
+  {
+    "id": "1",
+    "name": "Tatooine",
+    "climate": "árido",
+    "terrain": "desierto, dunas",
+    "population": "200000"
+  },
+  {
+    "id": "2",
+    "name": "Alderaan",
+    "climate": "templado",
+    "terrain": "praderas, montañas",
+    "population": "2000000000"
+  },
+  {
+    "id": "3",
+    "name": "Yavin IV",
+    "climate": "templado, tropical",
+    "terrain": "jungla, selva",
+    "population": "1000"
+  },
+  {
+    "id": "4",
+    "name": "Hoth",
+    "climate": "congelado",
+    "terrain": "tundra, hielo",
+    "population": "desconocido"
+  },
+  {
+    "id": "5",
+    "name": "Dagobah",
+    "climate": "húmedo",
+    "terrain": "pantanos, jungla",
+    "population": "desconocido"
+  },
+  {
+    "id": "6",
+    "name": "Bespin",
+    "climate": "gaseoso (temperatura templada)",
+    "terrain": "nubes, Ciudad Nube",
+    "population": "6000000"
+  },
+  {
+    "id": "7",
+    "name": "Endor",
+    "climate": "templado",
+    "terrain": "bosques, lagos",
+    "population": "30000000"
+  },
+  {
+    "id": "8",
+    "name": "Naboo",
+    "climate": "templado",
+    "terrain": "praderas, pantanos, colinas",
+    "population": "4500000000"
+  },
+  {
+    "id": "9",
+    "name": "Coruscant",
+    "climate": "artificial (controlado)",
+    "terrain": "ecumenópolis",
+    "population": "un billón"
+  },
+  {
+    "id": "10",
+    "name": "Kamino",
+    "climate": "templado, tormentoso",
+    "terrain": "océano global",
+    "population": "1000000"
+  }
+]

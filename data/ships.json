@@ -1,0 +1,102 @@
+[
+  {
+    "id": "1",
+    "name": "Halcon Milenario",
+    "model": "YT-1300 light freighter",
+    "manufacturer": "Corellian Engineering Corporation",
+    "class": "carguero ligero",
+    "length": "34.75",
+    "crew": "4",
+    "passengers": "6"
+  },
+  {
+    "id": "2",
+    "name": "Ala-X",
+    "model": "T-65 X-wing",
+    "manufacturer": "Incom Corporation",
+    "class": "caza estelar",
+    "length": "12.5",
+    "crew": "1",
+    "passengers": "0"
+  },
+  {
+    "id": "3",
+    "name": "Destructor Estelar clase Imperial",
+    "model": "Imperial I",
+    "manufacturer": "Kuat Drive Yards",
+    "class": "destructor estelar",
+    "length": "1600",
+    "crew": "37085",
+    "passengers": "9750"
+  },
+  {
+    "id": "4",
+    "name": "Ala-Y",
+    "model": "BTL Y-wing",
+    "manufacturer": "Koensayr Manufacturing",
+    "class": "bombardero",
+    "length": "23.4",
+    "crew": "2",
+    "passengers": "0"
+  },
+  {
+    "id": "5",
+    "name": "Nave de Ejecución",
+    "model": "Lambda-class T-4a",
+    "manufacturer": "Sienar Fleet Systems",
+    "class": "transbordador",
+    "length": "20",
+    "crew": "6",
+    "passengers": "20"
+  },
+  {
+    "id": "6",
+    "name": "Interceptor TIE",
+    "model": "TIE/IN",
+    "manufacturer": "Sienar Fleet Systems",
+    "class": "caza estelar",
+    "length": "9.6",
+    "crew": "1",
+    "passengers": "0"
+  },
+  {
+    "id": "7",
+    "name": "Lanzadera Imperial",
+    "model": "Sentinel-class",
+    "manufacturer": "Sienar Fleet Systems",
+    "class": "lanzadera",
+    "length": "20",
+    "crew": "5",
+    "passengers": "20"
+  },
+  {
+    "id": "8",
+    "name": "Ala-A",
+    "model": "RZ-1 A-wing",
+    "manufacturer": "Alliance Underground Engineering",
+    "class": "interceptor",
+    "length": "9.6",
+    "crew": "1",
+    "passengers": "0"
+  },
+  {
+    "id": "9",
+    "name": "Nave Fantasma",
+    "model": "VCX-100",
+    "manufacturer": "Corellian Engineering Corporation",
+    "class": "carguero ligero",
+    "length": "43.9",
+    "crew": "6",
+    "passengers": "8"
+  },
+  {
+    "id": "10",
+    "name": "Estrella de la Muerte",
+    "model": "DS-1",
+    "manufacturer": "Imperial Department of Military Research",
+    "class": "estación de batalla",
+    "length": "120000",
+    "crew": "342953",
+    "passengers": "843342"
+  }
+]
